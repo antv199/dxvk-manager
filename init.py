@@ -1,18 +1,19 @@
 import tkinter as tk
 from tkinter import ttk
+from typing import Callable, cast
 
-import dbActions
+from actions import actions
 
 
 def main():
-    db = dbActions.dbActions()
-    db.create_table()
+    app_actions = actions()
+    app_actions.create_table()
 
     root = tk.Tk()
     root.title("DXVK Manager")
     root.geometry("900x400")
 
-    installs_frame = ttk.Frame(root, padding=10)
+    installs_frame = tk.Frame(root, padx=10, pady=10)
     installs_frame.pack(fill=tk.BOTH, expand=True)
 
     columns = (
@@ -46,15 +47,21 @@ def main():
     installs_table.column("dxvk_name", width=150)
     installs_table.column("dxvk_version", width=120)
 
-    vertical_scrollbar = ttk.Scrollbar(
+    vertical_scrollbar = tk.Scrollbar(
         installs_frame,
         orient=tk.VERTICAL,
-        command=installs_table.yview,
+        command=cast(
+            Callable[..., tuple[float, float] | None],
+            getattr(installs_table, "yview"),
+        ),
     )
-    horizontal_scrollbar = ttk.Scrollbar(
+    horizontal_scrollbar = tk.Scrollbar(
         installs_frame,
         orient=tk.HORIZONTAL,
-        command=installs_table.xview,
+        command=cast(
+            Callable[..., tuple[float, float] | None],
+            getattr(installs_table, "xview"),
+        ),
     )
     installs_table.configure(
         yscrollcommand=vertical_scrollbar.set,
@@ -67,10 +74,10 @@ def main():
     installs_frame.rowconfigure(0, weight=1)
     installs_frame.columnconfigure(0, weight=1)
 
-    for install in db.get_installs():
+    for install in app_actions.get_installs():
         installs_table.insert("", tk.END, values=install)
 
-    ttk.Button(installs_frame, text="Add New Install").grid(
+    tk.Button(installs_frame, text="Add New Install").grid(
         row=2,
         column=0,
         sticky="e",

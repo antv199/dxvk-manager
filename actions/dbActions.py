@@ -24,3 +24,12 @@ class dbActions:
                ORDER BY id"""
         )
         return self.cursor.fetchall()
+
+    def add_install(self, game_install_name: str, game_install_location: str, dxvk_name: str, dxvk_version: str):
+        self.cursor.execute(
+            """INSERT INTO dxvk_versions (game_install_name, game_install_location,
+                                           dxvk_name, dxvk_version)
+               VALUES (?, ?, ?, ?)""",
+            (game_install_name, game_install_location, dxvk_name, dxvk_version),
+        )
+        self.con.commit()
