@@ -16,6 +16,8 @@ from actions import actions
 InstallRow = tuple[int, str, str, str, str, str]
 ReleaseArchive = tuple[str, str]
 
+# Settings
+resolution = "500x600"
 
 def browse_file(entry: tk.Entry) -> None:
     file_path = filedialog.askopenfilename()
@@ -114,7 +116,7 @@ class DXVKSelectorGUI:
         self.app_actions = app_actions
         self.window = tk.Toplevel(parent)
         self.window.title("Select DXVK Fork")
-        self.window.geometry("500x400")
+        self.window.geometry(resolution)
 
         frame = tk.Frame(self.window, padx=10, pady=10)
         frame.pack(fill=tk.BOTH, expand=True)
